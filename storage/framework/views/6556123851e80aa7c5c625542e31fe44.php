@@ -1,0 +1,7 @@
+<?php $__env->startSection('title','Instituciones'); ?>
+<?php $__env->startSection('content'); ?>
+<h1>Instituciones de la MAIC</h1><div class="panel"><table class="data-table"><thead><tr><th>Institución</th><th>Sigla</th><th>Usuarios</th><th>Actividades</th></tr></thead><tbody><?php $__currentLoopData = $institutions; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $i): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><tr><td><?php echo e($i->name); ?></td><td><?php echo e($i->acronym); ?></td><td><?php echo e($i->users_count); ?></td><td><?php echo e($i->activities_count); ?></td></tr><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?></tbody></table></div>
+<?php if(auth()->user()->role==='admin'): ?><div class="panel"><h2>Agregar institución</h2><form method="POST" action="<?php echo e(route('institutions.store')); ?>" class="filters"><?php echo csrf_field(); ?><label class="grow">Nombre oficial<input required name="name"></label><label>Sigla<input name="acronym"></label><button class="button" type="submit">Guardar</button></form></div><?php endif; ?>
+<?php $__env->stopSection(); ?>
+
+<?php echo $__env->make('layouts.app', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH C:\laragon\www\calendario-maic\resources\views/institutions/index.blade.php ENDPATH**/ ?>

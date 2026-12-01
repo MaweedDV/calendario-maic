@@ -1,0 +1,4 @@
+<!doctype html>
+<html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Página no encontrada | Calendario MAIC</title><link rel="stylesheet" href="<?php echo e(asset('css/maic.css')); ?>"></head>
+<body><div class="login-page"><main class="login-box" style="text-align:center"><img src="<?php echo e(asset('images/institucional/oln-puerto-montt.png')); ?>" alt="Oficina Local de la Niñez Puerto Montt" style="max-width:240px;width:80%;height:auto"><p class="muted">Error 404</p><h1>Página no encontrada</h1><p>La página o actividad solicitada no existe o ya no está disponible.</p><a class="button" href="<?php echo e(route('dashboard')); ?>">Volver al panel principal</a><p class="muted tiny">Calendario Colaborativo MAIC · Puerto Montt</p></main></div></body></html>
+<?php /**PATH C:\laragon\www\calendario-maic\resources\views/errors/404.blade.php ENDPATH**/ ?>

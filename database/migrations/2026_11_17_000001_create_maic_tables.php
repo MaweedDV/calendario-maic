@@ -1,0 +1,16 @@
+<?php
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+return new class extends Migration {
+ public function up(): void {
+  Schema::create('institutions',function(Blueprint $t){$t->id();$t->string('name')->unique();$t->string('acronym')->nullable();$t->boolean('active')->default(true);$t->timestamps();});
+  Schema::create('users',function(Blueprint $t){$t->id();$t->foreignId('institution_id')->nullable()->constrained()->nullOnDelete();$t->string('name');$t->string('email')->unique();$t->string('password');$t->enum('role',['admin','coordinator','representative'])->default('representative');$t->boolean('active')->default(true);$t->rememberToken();$t->timestamps();});
+  Schema::create('password_reset_tokens',function(Blueprint $t){$t->string('email')->primary();$t->string('token');$t->timestamp('created_at')->nullable();});
+  Schema::create('activities',function(Blueprint $t){$t->id();$t->foreignId('institution_id')->constrained()->restrictOnDelete();$t->foreignId('created_by')->constrained('users')->restrictOnDelete();$t->string('title');$t->dateTime('starts_at');$t->dateTime('ends_at');$t->string('venue')->nullable();$t->string('sector');$t->string('activity_type');$t->string('theme');$t->string('audience');$t->text('description')->nullable();$t->text('collaboration_needs')->nullable();$t->string('contact_name');$t->string('contact_position')->nullable();$t->string('contact_email')->nullable();$t->string('contact_phone')->nullable();$t->enum('origin',['institucional','articulada','maic'])->default('institucional');$t->enum('status',['propuesta','confirmada','realizada','reprogramada','suspendida'])->default('propuesta');$t->text('maic_agreement')->nullable();$t->text('outcomes')->nullable();$t->timestamp('status_updated_at')->nullable();$t->timestamps();$t->index(['starts_at','ends_at']);$t->index(['sector','status']);});
+  Schema::create('activity_institution',function(Blueprint $t){$t->id();$t->foreignId('activity_id')->constrained()->cascadeOnDelete();$t->foreignId('institution_id')->constrained()->cascadeOnDelete();$t->enum('contribution',['difusion','profesionales','materiales','espacio','convocatoria','otro'])->default('otro');$t->text('details')->nullable();$t->timestamps();$t->unique(['activity_id','institution_id']);});
+  Schema::create('agreements',function(Blueprint $t){$t->id();$t->foreignId('activity_id')->constrained()->cascadeOnDelete();$t->foreignId('institution_id')->nullable()->constrained()->nullOnDelete();$t->foreignId('created_by')->constrained('users')->restrictOnDelete();$t->text('description');$t->string('responsible')->nullable();$t->date('due_at')->nullable();$t->boolean('completed')->default(false);$t->timestamps();});
+  Schema::create('activity_logs',function(Blueprint $t){$t->id();$t->foreignId('activity_id')->constrained()->cascadeOnDelete();$t->foreignId('user_id')->constrained('users')->restrictOnDelete();$t->string('action');$t->json('changes')->nullable();$t->timestamps();});
+ }
+ public function down(): void {Schema::dropIfExists('activity_logs');Schema::dropIfExists('agreements');Schema::dropIfExists('activity_institution');Schema::dropIfExists('activities');Schema::dropIfExists('password_reset_tokens');Schema::dropIfExists('users');Schema::dropIfExists('institutions');}
+};
